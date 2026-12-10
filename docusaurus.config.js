@@ -15,7 +15,11 @@ const config = {
   url: 'https://eoscore-lite.eeldev.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
   favicon: 'img/logo.png',
   organizationName: 'eeldev-docs', // Usually your GitHub org/user name.
   projectName: 'doc.eoscorelite', // Usually your repo name.
@@ -43,6 +47,10 @@ const config = {
           // Remove this to remove the "edit this page" links.
           editUrl:
             'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+        },
+        gtag: {
+          trackingID: 'G-QBJTMVCFTG',
+          anonymizeIP: true,
         },
         theme: {
           customCss: './src/css/custom.css',
