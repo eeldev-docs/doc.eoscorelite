@@ -28,3 +28,72 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Product switcher at the top of the sidebar */
+
+.eel-product-switcher {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.eel-product-switcher > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--eel-border);
+  border-radius: 8px;
+  background: var(--eel-surface);
+  color: var(--eel-text);
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eel-product-switcher > summary::-webkit-details-marker {
+  display: none;
+}
+
+.eel-product-switcher > summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--eel-text-muted);
+  border-bottom: 1.5px solid var(--eel-text-muted);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.eel-product-switcher[open] > summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.eel-product-switcher__menu {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  margin-top: 0.4rem;
+  padding: 0.35rem;
+  border: 1px solid var(--eel-border);
+  border-radius: 8px;
+  background: var(--eel-surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.eel-product-switcher__item {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  color: var(--eel-text);
+}
+
+.eel-product-switcher__item:hover {
+  background: var(--eel-surface-hover);
+  color: var(--eel-text);
+  text-decoration: none;
+}
+
+.eel-product-switcher__item--active {
+  color: var(--eel-accent);
+}
